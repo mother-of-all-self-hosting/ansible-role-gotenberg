@@ -43,6 +43,7 @@
               {{ gotenberg_container_network }}
           register: gotenberg_network_deletion_result
           changed_when: gotenberg_container_network in gotenberg_network_deletion_result.stdout
+          failed_when: gotenberg_network_deletion_result.rc != 0 and 'not found' not in gotenberg_network_deletion_result.stderr
 
     - name: Ensure Gotenberg path does not exist
       ansible.builtin.file:
