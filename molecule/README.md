@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -56,6 +56,10 @@ Gotenberg's `/health` route reports both of its conversion engines as `up` witho
 - the arguments that the role renders reach the process — the API is served only below the configured root path, and the unprefixed routes answer `404`
 - the role's environment file reaches the process, including the `HOME` that keeps Chromium working on a read-only container root
 - the container really does run under the overridden uid with a read-only root filesystem, so that the Chromium check above cannot quietly stop being a regression test
+
+### `default-stale-container`
+
+Tests that Gotenberg is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
