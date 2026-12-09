@@ -18,6 +18,8 @@ gotenberg_base_path: "/{{ gotenberg_identifier }}"
 # renovate: datasource=docker depName=gotenberg/gotenberg versioning=semver
 gotenberg_version: 9.13.0
 
+gotenberg_architecture: amd64
+
 gotenberg_uid: ""
 gotenberg_gid: ""
 

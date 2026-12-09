@@ -24,6 +24,12 @@
     - gotenberg_gid
     - gotenberg_environment_variables_home
 
+- name: Fail if Gotenberg architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ gotenberg_architecture }}`) which is not currently supported.
+  when: "gotenberg_architecture not in ['amd64', 'arm32', 'arm64', 'i386', 'ppc64le']"
+
 - name: Run if Traefik is enabled
   when: gotenberg_container_labels_traefik_enabled | bool
   block:
