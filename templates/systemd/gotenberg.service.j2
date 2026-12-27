@@ -33,7 +33,7 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       -p {{ gotenberg_container_http_host_bind_port }}:{{ gotenberg_container_http_port }} \
       {% endif %}
       {% if gotenberg_container_metrics_host_bind_port %}
-      -p {{ gotenberg_container_metrics_host_bind_port }}:{{ gotenberg_container_http_port }} \
+      -p {{ gotenberg_container_metrics_host_bind_port }}:{{ gotenberg_container_metrics_port }} \
       {% endif %}
       --env-file={{ gotenberg_base_path }}/env \
       --label-file={{ gotenberg_base_path }}/labels \
